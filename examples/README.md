@@ -9,7 +9,7 @@
 ## Session two remembers session one
 
 ```bash
-pip install substrate-agent
+pip install "git+https://github.com/TirthPatel6104/substrate.git"   # not on PyPI yet
 cd your-project
 substrate doctor                 # verifies install, prints the MCP config snippet
 substrate mcp-config > .mcp.json # or merge into an existing one

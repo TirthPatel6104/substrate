@@ -35,7 +35,7 @@ agent on your machine, stored locally, readable with `sqlite3`.
 ## Quick start
 
 ```bash
-pip install substrate-agent          # import name: substrate
+pip install "git+https://github.com/TirthPatel6104/substrate.git"   # not on PyPI yet; import name: substrate
 cd your-project
 substrate doctor                     # checks Python, SQLite/FTS5, gate, executor; prints MCP config
 substrate mcp-config > .mcp.json     # Claude Code picks this up automatically
@@ -174,11 +174,14 @@ More in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Install options
 
+Substrate is not on PyPI yet, so install it from this repository. The
+distribution name is `substrate-agent`; the import name is `substrate`.
+
 ```bash
-pip install substrate-agent                 # stdlib only
-pip install "substrate-agent[vec]"          # + sqlite-vec: ~6-8x faster KNN
-pip install "substrate-agent[embeddings]"   # + FastEmbed: real semantic search (downloads a 130 MB ONNX model once)
-pip install "substrate-agent[all]"
+pip install "git+https://github.com/TirthPatel6104/substrate.git"                                # stdlib only
+pip install "substrate-agent[vec] @ git+https://github.com/TirthPatel6104/substrate.git"         # + sqlite-vec: ~6-8x faster KNN
+pip install "substrate-agent[embeddings] @ git+https://github.com/TirthPatel6104/substrate.git"  # + FastEmbed: real semantic search (downloads a 130 MB ONNX model once)
+pip install "substrate-agent[all] @ git+https://github.com/TirthPatel6104/substrate.git"
 ```
 
 Environment knobs: `SUBSTRATE_HOME` (data dir), `SUBSTRATE_EMBEDDER`
@@ -189,15 +192,16 @@ Environment knobs: `SUBSTRATE_HOME` (data dir), `SUBSTRATE_EMBEDDER`
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                            # 359 tests; runs twice if sqlite-vec is installed
+pytest -q                            # 361 tests with sqlite-vec installed (backend-dependent tests run on both)
 ruff check src tests scripts examples
 python scripts/gate_report.py        # corpus table; non-zero exit on any mismatch
 python scripts/bench_retrieval.py    # recall@k / MRR / latency on the golden set
 ```
 
 CI runs on Linux, macOS and Windows across Python 3.10–3.13, builds the wheel
-and smoke-tests `substrate doctor` from a clean virtualenv. Releases publish to
-PyPI through trusted publishing on a `v*` tag.
+and smoke-tests `substrate doctor` from a clean virtualenv. The release workflow
+publishes to PyPI through trusted publishing on a `v*` tag; no release has
+been tagged yet.
 
 ## Status and roadmap
 
