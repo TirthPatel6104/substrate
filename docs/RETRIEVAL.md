@@ -120,7 +120,7 @@ Observations:
 pip install -e ".[dev]"                            # hashing embedder, sqlite-vec available
 python scripts/bench_retrieval.py                  # golden set
 SUBSTRATE_VEC=off python scripts/bench_retrieval.py
-pip install "substrate-agent[embeddings]"
+pip install -e ".[embeddings]"
 SUBSTRATE_EMBEDDER=fastembed python scripts/bench_retrieval.py
 python scripts/bench_retrieval.py --synthetic 10000
 ```
